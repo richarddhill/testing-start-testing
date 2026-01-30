@@ -1,0 +1,268 @@
+/* ==========================================================================
+   Responsive Typography Variables
+
+   A fluid typography system using CSS custom properties and clamp() for
+   smooth scaling between viewport sizes.
+
+   Usage: Apply these variables to your elements, e.g.:
+     h1 { font-size: var(--font-size-4xl); line-height: var(--line-height-tight); }
+     p  { font-size: var(--font-size-base); line-height: var(--line-height-normal); }
+   ========================================================================== */
+
+:root {
+  /* ==========================================================================
+     Base Configuration
+     ========================================================================== */
+
+  /* Minimum and maximum viewport widths for fluid scaling */
+  --viewport-min: 320;
+  --viewport-max: 1200;
+
+  /* Base font size (used as reference for the scale) */
+  --font-size-base-min: 16;
+  --font-size-base-max: 18;
+
+  /* ==========================================================================
+     Font Families
+     ========================================================================== */
+
+  --font-family-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                      Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-family-serif: Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-family-mono: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono',
+                      Menlo, Courier, monospace;
+
+  /* ==========================================================================
+     Font Sizes (Fluid Typography using clamp)
+
+     Scale: Minor Third (1.2) for mobile, Major Third (1.25) for desktop
+     Each step smoothly transitions between the two scales.
+     ========================================================================== */
+
+  /* Extra Small - Labels, captions, fine print */
+  --font-size-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+
+  /* Small - Secondary text, metadata */
+  --font-size-sm: clamp(0.875rem, 0.825rem + 0.25vw, 1rem);
+
+  /* Base - Body text */
+  --font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+
+  /* Large - Lead paragraphs, emphasized text */
+  --font-size-lg: clamp(1.125rem, 1.05rem + 0.375vw, 1.25rem);
+
+  /* Extra Large - Small headings (h5, h6) */
+  --font-size-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+
+  /* 2XL - Medium headings (h4) */
+  --font-size-2xl: clamp(1.5rem, 1.35rem + 0.75vw, 1.875rem);
+
+  /* 3XL - Large headings (h3) */
+  --font-size-3xl: clamp(1.875rem, 1.65rem + 1.125vw, 2.25rem);
+
+  /* 4XL - Section headings (h2) */
+  --font-size-4xl: clamp(2.25rem, 1.9rem + 1.75vw, 3rem);
+
+  /* 5XL - Page titles (h1) */
+  --font-size-5xl: clamp(2.75rem, 2.2rem + 2.75vw, 3.75rem);
+
+  /* 6XL - Hero text, display headings */
+  --font-size-6xl: clamp(3.25rem, 2.5rem + 3.75vw, 4.5rem);
+
+  /* 7XL - Extra large display text */
+  --font-size-7xl: clamp(4rem, 3rem + 5vw, 6rem);
+
+  /* ==========================================================================
+     Font Weights
+     ========================================================================== */
+
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  /* ==========================================================================
+     Line Heights
+
+     Tighter line heights for headings, looser for body text.
+     ========================================================================== */
+
+  --line-height-none: 1;
+  --line-height-tight: 1.15;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 1.75;
+  --line-height-extra-loose: 2;
+
+  /* ==========================================================================
+     Letter Spacing (Tracking)
+     ========================================================================== */
+
+  --letter-spacing-tighter: -0.05em;
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.1em;
+
+  /* ==========================================================================
+     Paragraph Spacing
+     ========================================================================== */
+
+  --paragraph-spacing: 1.5em;
+  --paragraph-spacing-tight: 1em;
+  --paragraph-spacing-loose: 2em;
+
+  /* ==========================================================================
+     Maximum Content Widths (for readability)
+
+     Optimal line length is 45-75 characters for body text.
+     ========================================================================== */
+
+  --content-width-narrow: 45ch;
+  --content-width-base: 65ch;
+  --content-width-wide: 80ch;
+  --content-width-full: 100%;
+}
+
+/* ==========================================================================
+   Media Query-Based Adjustments
+
+   For browsers that don't support clamp() or for more precise control,
+   these media queries provide fallback scaling.
+   ========================================================================== */
+
+@supports not (font-size: clamp(1rem, 1vw, 2rem)) {
+  :root {
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    --font-size-5xl: 2.75rem;
+    --font-size-6xl: 3.25rem;
+    --font-size-7xl: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --font-size-xs: 0.8125rem;
+      --font-size-sm: 0.9375rem;
+      --font-size-base: 1.0625rem;
+      --font-size-lg: 1.1875rem;
+      --font-size-xl: 1.375rem;
+      --font-size-2xl: 1.6875rem;
+      --font-size-3xl: 2.0625rem;
+      --font-size-4xl: 2.625rem;
+      --font-size-5xl: 3.25rem;
+      --font-size-6xl: 3.875rem;
+      --font-size-7xl: 5rem;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    :root {
+      --font-size-xs: 0.875rem;
+      --font-size-sm: 1rem;
+      --font-size-base: 1.125rem;
+      --font-size-lg: 1.25rem;
+      --font-size-xl: 1.5rem;
+      --font-size-2xl: 1.875rem;
+      --font-size-3xl: 2.25rem;
+      --font-size-4xl: 3rem;
+      --font-size-5xl: 3.75rem;
+      --font-size-6xl: 4.5rem;
+      --font-size-7xl: 6rem;
+    }
+  }
+}
+
+/* ==========================================================================
+   Dark Mode Typography Adjustments
+
+   Slightly reduced font weights for dark backgrounds to maintain
+   visual consistency (text appears heavier on dark backgrounds).
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --font-weight-normal: 350;
+    --font-weight-medium: 450;
+    --font-weight-semibold: 550;
+    --font-weight-bold: 650;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Preferences
+
+   Disable any text animations for users who prefer reduced motion.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-property: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Utility Classes (Optional)
+
+   Uncomment these if you want ready-to-use typography classes.
+   ========================================================================== */
+
+/*
+.text-xs { font-size: var(--font-size-xs); }
+.text-sm { font-size: var(--font-size-sm); }
+.text-base { font-size: var(--font-size-base); }
+.text-lg { font-size: var(--font-size-lg); }
+.text-xl { font-size: var(--font-size-xl); }
+.text-2xl { font-size: var(--font-size-2xl); }
+.text-3xl { font-size: var(--font-size-3xl); }
+.text-4xl { font-size: var(--font-size-4xl); }
+.text-5xl { font-size: var(--font-size-5xl); }
+.text-6xl { font-size: var(--font-size-6xl); }
+.text-7xl { font-size: var(--font-size-7xl); }
+
+.font-thin { font-weight: var(--font-weight-thin); }
+.font-extralight { font-weight: var(--font-weight-extralight); }
+.font-light { font-weight: var(--font-weight-light); }
+.font-normal { font-weight: var(--font-weight-normal); }
+.font-medium { font-weight: var(--font-weight-medium); }
+.font-semibold { font-weight: var(--font-weight-semibold); }
+.font-bold { font-weight: var(--font-weight-bold); }
+.font-extrabold { font-weight: var(--font-weight-extrabold); }
+.font-black { font-weight: var(--font-weight-black); }
+
+.leading-none { line-height: var(--line-height-none); }
+.leading-tight { line-height: var(--line-height-tight); }
+.leading-snug { line-height: var(--line-height-snug); }
+.leading-normal { line-height: var(--line-height-normal); }
+.leading-relaxed { line-height: var(--line-height-relaxed); }
+.leading-loose { line-height: var(--line-height-loose); }
+
+.tracking-tighter { letter-spacing: var(--letter-spacing-tighter); }
+.tracking-tight { letter-spacing: var(--letter-spacing-tight); }
+.tracking-normal { letter-spacing: var(--letter-spacing-normal); }
+.tracking-wide { letter-spacing: var(--letter-spacing-wide); }
+.tracking-wider { letter-spacing: var(--letter-spacing-wider); }
+.tracking-widest { letter-spacing: var(--letter-spacing-widest); }
+
+.font-sans { font-family: var(--font-family-sans); }
+.font-serif { font-family: var(--font-family-serif); }
+.font-mono { font-family: var(--font-family-mono); }
+
+.prose-width-narrow { max-width: var(--content-width-narrow); }
+.prose-width { max-width: var(--content-width-base); }
+.prose-width-wide { max-width: var(--content-width-wide); }
+*/
